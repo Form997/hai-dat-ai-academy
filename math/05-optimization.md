@@ -77,7 +77,7 @@ SGD dùng minibatch nên cập nhật có nhiễu; Adam thích nghi theo moment 
 
 Định lý được diễn giải có điều kiện; bài tập tự biên soạn. Không phải bản sao giáo trình Stanford.
 
-### 5.8. Tình huống lặp lại: tối ưu có giới hạn tài nguyên
+### 5.9. Tình huống lặp lại: tối ưu có giới hạn tài nguyên
 
 Ví dụ giả lập: chọn x (đơn vị tưới quy ước) để gần mục tiêu 3 nhất, nhưng nguồn cấp chỉ cho phép x≤1 và x≥0. Bài toán min (x−3)² trên 0≤x≤1. Vì hàm lồi nghiêm ngặt, nghiệm tối ưu là x*=1, f*=4.
 
@@ -88,3 +88,13 @@ Khi gặp lại: định nghĩa biến/đơn vị → lập mục tiêu → vi�
 Bài tập: thay giới hạn trên thành 2, giải lại. Đáp án: x*=2, λ₁=2, λ₂=0, f*=1. Nếu ràng buộc không lồi, không được suy ra KKT là điều kiện đủ nói chung.
 
 Nguồn: https://stanford.edu/~boyd/cvxbook/
+
+### 5.10. Đối ngẫu và điều kiện Slater
+
+Với giới hạn b > 0, điểm b/2 nằm giữa 0 và b nên thỏa Slater. Hàm mục tiêu lồi khả vi và các ràng buộc affine. Điều kiện KKT đủ cho tối ưu trong bài toán lồi này. Với Slater, tại nghiệm tối ưu tồn tại nhân tử thỏa KKT và có đối ngẫu mạnh. Trong bài toán không lồi, phải xét điều kiện chính quy trước khi kết luận tính cần.
+
+Cận dưới không hoạt động ở nghiệm nên lấy nhân tử của nó bằng 0. Cực tiểu theo x của (x−3)² + λ(x−b) đạt tại x = 3−λ/2. Hàm đối ngẫu khi đó bằng λ(3−b) − λ²/4. Ở b = 1, λ = 4 cho giá trị đối ngẫu 4, bằng giá trị gốc. Hai giá trị bằng nhau chứng minh tối ưu.
+
+Bài nộp cần thử b = 2 và b = 4, báo tính khả thi, tính bù và khe đối ngẫu. So sánh chi phí khi tăng b qua 3. Xem bài giảng về đối ngẫu của Boyd và Vandenberghe.
+
+- https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf

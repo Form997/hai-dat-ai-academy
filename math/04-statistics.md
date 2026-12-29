@@ -77,7 +77,7 @@ Nested CV giúp đánh giá ít lạc quan hơn khi hyperparameter tuning; p-val
 
 Ví dụ tự biên soạn, không phải kết quả đo đạc hiện trường.
 
-### 4.8. Tình huống lặp lại: đánh giá dự báo theo thời gian
+### 4.9. Tình huống lặp lại: đánh giá dự báo theo thời gian
 
 Giả sử có 100 ngày dữ liệu giả lập về độ ẩm đất và thời tiết. Nếu dự báo ngày t+1, không được dùng thông tin chỉ có ở ngày t+1 khi xây dựng đặc trưng. Chia theo thời gian: 60 ngày đầu train, 20 ngày tiếp validation, 20 ngày cuối test. Chỉ fit trung bình, độ lệch chuẩn, phép điền khuyết và chọn siêu tham số trên train/validation; test để đánh giá cuối.
 
@@ -88,3 +88,14 @@ Phân biệt suy luận: công thức Student-t cho trung bình mẫu với phư
 Khi gặp lại: định nghĩa mục tiêu → kiểm tra timestamp → lập baseline → chia theo thời gian → chống leakage → báo cáo MAE/RMSE theo từng giai đoạn → kiểm tra drift. Bài tập: so sánh mô hình có MAE=1.2 với baseline trên cùng test; giải thích vì sao MAE thấp chưa đủ chứng minh hữu ích vận hành.
 
 Nguồn: https://scikit-learn.org/stable/modules/cross_validation.html
+
+### 4.10. Diễn giải khoảng tin cậy Student-t
+
+Năm sai số đo giả lập [1, 1, 2, 3, 3] mm có trung bình 2 mm. Tổng bình phương độ lệch bằng 4 nên s = √(4/4) = 1 mm. Với bốn bậc tự do, phân vị 0,975 xấp xỉ 2,776. Khoảng tin cậy hai phía 95% là 2 ± 2,776/√5, tức khoảng [0,759, 3,241] mm.
+
+Độ bao phủ 95% là chính xác khi các sai số độc lập, cùng phân phối chuẩn có phương sai dương và dùng phân vị chưa làm tròn. Với dữ liệu độc lập cùng phân phối có phương sai hữu hạn, xấp xỉ mẫu lớn còn phụ thuộc vào hình dạng phân phối. Năm điểm không đủ để viện dẫn xấp xỉ đó. Chuỗi ngày có tự tương quan cần phương pháp phản ánh phụ thuộc thời gian.
+
+Thay s bằng 2 và báo hai cận kèm đơn vị. Bài đạt khi giải thích được vì sao khoảng rộng gấp đôi và phân biệt khoảng cho trung bình với dự báo lần đo kế tiếp. Đối chiếu NIST về khoảng tin cậy và phân vị t.
+
+- https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm
+- https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm

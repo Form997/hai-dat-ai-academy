@@ -78,7 +78,7 @@ Posterior predictive tích phân qua bất định tham số, MAP chỉ dùng m�
 
 Ví dụ xác suất sư phạm tự tạo; không phải nghiên cứu y tế hay lời khuyên chẩn đoán.
 
-### 3.8. Quá trình ngẫu nhiên: chuỗi Markov và tình huống vận hành
+### 3.9. Quá trình ngẫu nhiên: chuỗi Markov và tình huống vận hành
 
 Một chuỗi Markov rời rạc thỏa P(X_(t+1)=j | X_t=i, X_(t−1),...)=P(X_(t+1)=j | X_t=i). Xét hai trạng thái giả lập của thiết bị tưới: B=bình thường và L=lỗi. Ma trận chuyển hàng P=[[0.8,0.2],[0.3,0.7]], mỗi hàng có tổng 1. Phân phối trạng thái p_(t+1)=p_t P. Nếu ban đầu p_0=[1,0], sau một bước p_1=[0.8,0.2], sau hai bước p_2=[0.70,0.30].
 
@@ -89,3 +89,11 @@ Khi gặp lại: định nghĩa trạng thái không chồng lấn → đếm ch
 Bài tập: tính p_2 khi p_0=[0,1]. Đáp án: p_1=[0.3,0.7], p_2=[0.45,0.55]. Kiểm tra πP=π bằng nhân ma trận.
 
 Nguồn: https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/
+
+### 3.10. Kiểm tra xác suất dài hạn
+
+Giả sử các xác suất chuyển không đổi theo thời gian và mỗi bước dài một giờ. Gọi l là xác suất lỗi ở đầu giờ. Sau một giờ, xác suất lỗi bằng 0,2(1−l) + 0,7l = 0,2 + 0,5l. Nghiệm cố định là 0,4. Sai lệch so với nghiệm đó giảm một nửa sau mỗi bước. Đây là lý do hội tụ của ví dụ cụ thể này.
+
+Bắt đầu ở trạng thái lỗi. Sau hai giờ, xác suất lỗi bằng 0,55. Nộp bảng ba thời điểm 0, 1, 2 và kiểm tra tổng mỗi hàng bằng 1. Không suy diễn mọi chuỗi đều hội tụ. Hãy thử ma trận chỉ đổi trạng thái sau từng bước và giải thích tính tuần hoàn. Xem bài 25 của MIT về trạng thái dừng.
+
+- https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/pages/part-iii-random-processes/

@@ -85,3 +85,11 @@ Kiểm tra số bằng sai phân trung tâm D_w=[L(w+ε)−L(w−ε)]/(2ε), tư
 Khi gặp lại: ghi rõ computational graph → đạo hàm từng cạnh → backprop → so sánh sai phân → thử nhiều bộ tham số → mới tối ưu. Bài tập: thay t=6 và giải thích gradient bằng 0; thử t=5 và kiểm chứng lại.
 
 Nguồn: https://docs.pytorch.org/docs/stable/autograd.html
+
+### 2.9. Tìm lỗi đạo hàm theo từng tham số
+
+Đặt x = 2, w = 1 và v = 3. Truyền xuôi cho h = 2, dự báo 6. Khi t = 4, đạo hàm mất mát theo đầu ra là 2. Tầng cuối cho dL/dv = 2h = 4. Truyền ngược qua v cho dL/dh = 6 rồi dL/dw = 6x = 12.
+
+Trong bảng thực hành, thay t bằng 5. Ghi riêng hai kết quả giải tích và hai kết quả sai phân. Kết quả mong đợi là 6 và 2, với sai lệch tuyệt đối dưới 10⁻⁷. Khi đạo hàm gần 0, báo cả sai lệch tuyệt đối để tránh chia cho 0. Giữ cùng dữ liệu và tắt nhiễu ngẫu nhiên trước khi so sánh. Xem mục Gradient Checks của CS231n.
+
+- https://cs231n.github.io/neural-networks-3/

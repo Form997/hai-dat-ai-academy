@@ -83,3 +83,13 @@ Khi gặp lại: (1) kiểm tra đơn vị và giá trị thiếu; (2) phát hi�
 Bài tập: thay B bằng [2,4,6.01]; dự đoán điều gì xảy ra với condition number khi sai số đo nhỏ. Giải thích vì sao nên báo cáo độ ổn định của hệ số bên cạnh sai số dự báo. Dữ liệu ở đây là mô phỏng, không phải quan trắc thực địa.
 
 Nguồn phương pháp: https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html
+
+### 1.9. PCA khi hai cột phụ thuộc
+
+Với ba cặp đo giả lập, A = [1, 2, 3] mm và B = kA, trừ trung bình từng cột cho hàng thứ nhất (−1, −k), hàng thứ hai (0, 0) và hàng thứ ba (1, k). Khi n > 1, hiệp phương sai mẫu bằng XᵀX/(n−1). Với X = UΣVᵀ, nhân hai vế cho thấy S = VΣ²Vᵀ/(n−1). Do đó phương sai theo từng trục bằng bình phương giá trị kỳ dị chia cho n−1.
+
+Ở k = 2, S có hai hàng (1, 2) và (2, 4). Hướng (1, 2)/√5 cho trị riêng 5 và hướng vuông góc cho 0. Ma trận hạng một vẫn phân tích được. Dấu của vector riêng có thể đảo. Nếu trị riêng lớn nhất lặp, trục đầu tiên có thể không duy nhất. Nếu mọi cột đều hằng, tổng phương sai bằng 0 nên tỷ lệ giải thích không xác định.
+
+Bài nộp cần ghi cách xử lý cột hằng trước khi chuẩn hóa, kiểm tra tổng trị riêng bằng vết và giải thích vì sao chỉ ước lượng trung bình trên tập huấn luyện. Đối chiếu bài giảng 7 của MIT về xấp xỉ hạng thấp.
+
+- https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-7-eckart-young-the-closest-rank-k-matrix-to-a/
