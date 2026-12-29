@@ -63,3 +63,11 @@ Một vấn đề thường gặp nhiều lần không nên chỉ giải một v
 Đánh giá năng lực: giải thích giả thiết (20%), tính đúng và chứng minh (25%), thực hành tái lập (25%), đánh giá trên dữ liệu chưa thấy (20%), phân tích sai lệch và giới hạn (10%). Các tỷ trọng là đề xuất biên soạn, không phải quy định của một trường đại học.
 
 Mọi số liệu minh họa mới trong giáo trình được ghi rõ là giả lập; không tự coi là kết quả khảo nghiệm nông nghiệp. Bài học thực hành phải tránh hướng dẫn vận hành sản xuất dựa trên mô hình chưa được kiểm chứng tại hiện trường.
+
+## Thực hành có thể tái lập
+
+Mở mục lục cuối mỗi chương, dự đoán kết quả trước khi kéo thanh điều chỉnh. Ghi lại đầu vào, đơn vị, kết quả dự đoán và sai lệch thực tế. Tất cả các số liệu là giả lập.
+
+Từ gốc kho, dùng Node.js 22 chạy `node tests/math.cjs`. Để kiểm tra riêng mô hình Markov sau ba bước, chạy `node -e "console.log(require('./math/labs.js')[2].run(3))"`. Xác suất lỗi dự kiến là 0,475. Các hàm trong `math/labs.js` được dùng chung cho trình duyệt và bộ kiểm thử.
+
+Bài nộp được chấm theo bốn tiêu chí ngang nhau gồm công thức đúng, phép tính tái lập được, kiểm tra một trường hợp biên và giải thích giới hạn suy luận.

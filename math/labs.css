@@ -1,0 +1,7 @@
+.math-lab {margin-block:1.6rem;padding:clamp(.7rem,3vw,1.5rem);background:#edf8f6;color:#113432;border-left:4px solid #147668;border-radius:8px;overflow-wrap:anywhere}
+.math-lab h2,.math-lab label,.math-lab p {color:inherit}
+.math-lab small,.math-lab label {font-weight:700}
+.math-lab input {display:block;width:100%;margin:0;min-height:44px;accent-color:#09685d}
+.math-lab dl {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;font-variant-numeric:tabular-nums}
+.math-lab dd {margin:0;text-align:right;font-weight:700}
+.math-lab button {background:#0d6258;color:white;border:0;border-radius:6px;padding:.7rem 1rem;min-height:44px}
